@@ -43,6 +43,15 @@ function checkRateLimit(ip: string): boolean {
   return true; // Allowed
 }
 
+const UNCONFIRMED_ERROR =
+  "We couldn't confirm that your inquiry was received. Please email chompifycomms@gmail.com instead.";
+
+// Google Sheets runs text starting with these characters as a formula.
+// A leading apostrophe makes Sheets store the value as plain text.
+function toPlainCellText(value: string): string {
+  return /^[=+\-@]/.test(value) ? `'${value}` : value;
+}
+
 const commissionSchema = z
   .object({
     name: z
@@ -112,16 +121,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // 2. Rate Limiting Check (3 submissions per IP / 10 min)
-    const clientIp = getClientIp(request);
-    if (!checkRateLimit(clientIp)) {
-      console.warn("[Commission API Security] Rate limit exceeded for request.");
-      return NextResponse.json(
-        { success: false, error: "Too many submission attempts. Please wait a few minutes and try again." },
-        { status: 429 }
-      );
-    }
-
     let body: unknown;
     try {
       body = await request.json();
@@ -132,7 +131,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 3. Server-Side Zod Validation
+    // 2. Server-Side Zod Validation
     const validationResult = commissionSchema.safeParse(body);
     if (!validationResult.success) {
       const firstError = validationResult.error.issues[0]?.message || "Validation failed.";
@@ -144,12 +143,23 @@ export async function POST(request: Request) {
 
     const validatedData = validationResult.data;
 
-    // 4. Honeypot Anti-Bot Inspection
+    // 3. Honeypot Anti-Bot Inspection
     if (validatedData.website && validatedData.website.trim().length > 0) {
       console.warn("[Commission API Security] Bot submission rejected via honeypot.");
       return NextResponse.json(
         { success: false, error: "Invalid submission request." },
         { status: 400 }
+      );
+    }
+
+    // 4. Rate Limiting Check (3 submissions per IP / 10 min)
+    // Runs after validation so that typos don't use up a client's attempts
+    const clientIp = getClientIp(request);
+    if (!checkRateLimit(clientIp)) {
+      console.warn("[Commission API Security] Rate limit exceeded for request.");
+      return NextResponse.json(
+        { success: false, error: "Too many submission attempts. Please wait a few minutes and try again." },
+        { status: 429 }
       );
     }
 
@@ -168,14 +178,14 @@ export async function POST(request: Request) {
     // Forward ONLY validated data (excluding honeypot) and server token
     const payload = {
       token: appsScriptToken,
-      name: validatedData.name,
-      email: validatedData.email,
-      preferredContactMethod: validatedData.preferredContactMethod,
-      customPlatform: validatedData.customPlatform,
-      contactHandle: validatedData.contactHandle,
-      idea: validatedData.idea,
-      deadline: validatedData.deadline,
-      referenceArtwork: validatedData.referenceArtwork,
+      name: toPlainCellText(validatedData.name),
+      email: toPlainCellText(validatedData.email),
+      preferredContactMethod: toPlainCellText(validatedData.preferredContactMethod),
+      customPlatform: toPlainCellText(validatedData.customPlatform),
+      contactHandle: toPlainCellText(validatedData.contactHandle),
+      idea: toPlainCellText(validatedData.idea),
+      deadline: toPlainCellText(validatedData.deadline),
+      referenceArtwork: toPlainCellText(validatedData.referenceArtwork),
     };
 
     let appsScriptResponse: Response;
@@ -192,7 +202,7 @@ export async function POST(request: Request) {
     } catch (fetchError) {
       console.error("[Commission API Error] Network request to Google Apps Script failed:", fetchError);
       return NextResponse.json(
-        { success: false, error: "Failed to submit inquiry due to a network communication error." },
+        { success: false, error: UNCONFIRMED_ERROR },
         { status: 500 }
       );
     }
@@ -223,81 +233,36 @@ export async function POST(request: Request) {
       console.warn("[Commission API Warning] Could not read response text:", textErr);
     }
 
-    let isJson = false;
-    let responseData: Record<string, unknown> = {};
-    if (responseText) {
-      try {
-        responseData = JSON.parse(responseText);
-        isJson = true;
-      } catch {
-        isJson = false;
+    let responseData: Record<string, unknown> | null = null;
+    try {
+      const parsed: unknown = JSON.parse(responseText);
+      if (parsed && typeof parsed === "object") {
+        responseData = parsed as Record<string, unknown>;
       }
+    } catch {
+      // Not JSON (e.g. a Google sign-in or error page) — treated as unconfirmed below
     }
 
-    // 1. Evaluate structured JSON response if available
-    if (isJson) {
-      const isExplicitFailure =
-        responseData.success === false ||
-        responseData.status === "error" ||
-        responseData.result === "error";
-
-      if (isExplicitFailure) {
-        const errorMsg =
-          typeof responseData.error === "string"
-            ? responseData.error
-            : typeof responseData.message === "string"
-            ? responseData.message
-            : "Submission failed at Google Apps Script.";
-
-        return NextResponse.json({ success: false, error: errorMsg }, { status: 400 });
-      }
-
-      const isExplicitSuccess =
-        responseData.success === true ||
+    // Only an explicit confirmation from the script counts as success. Anything else
+    // (error pages, sign-in pages, unknown replies) may mean the inquiry was not saved.
+    const isExplicitSuccess =
+      appsScriptResponse.ok &&
+      responseData !== null &&
+      responseData.success !== false &&
+      (responseData.success === true ||
         responseData.status === "success" ||
         responseData.result === "success" ||
-        responseData.ok === true;
+        responseData.ok === true);
 
-      if (isExplicitSuccess) {
-        return NextResponse.json({ success: true });
-      }
-    }
-
-    // 2. Handle Google Apps Script ContentService redirect outcome:
-    const isGoogleUserContent = finalHost.includes("googleusercontent.com");
-    const isScriptDomain = finalHost.includes("script.google.com");
-
-    if (appsScriptResponse.ok || appsScriptResponse.redirected || isGoogleUserContent) {
-      const hasEngineError =
-        responseText.includes("Exception:") ||
-        responseText.includes("Script error") ||
-        responseText.includes("Google Drive - Error") ||
-        responseText.includes("Unauthorized");
-
-      if (hasEngineError) {
-        console.error("[Commission API Error] Engine error detected in response text.");
-        return NextResponse.json(
-          { success: false, error: "External service error. Please try again later." },
-          { status: 502 }
-        );
-      }
-
+    if (isExplicitSuccess) {
       return NextResponse.json({ success: true });
     }
 
-    // 3. Genuine non-2xx failure directly from script.google.com without redirect
-    if (!appsScriptResponse.ok && isScriptDomain) {
-      console.error(
-        `[Commission API Error] Google Apps Script returned status ${appsScriptResponse.status}.`
-      );
-
-      return NextResponse.json(
-        { success: false, error: "External service error. Please try again later." },
-        { status: 502 }
-      );
-    }
-
-    return NextResponse.json({ success: true });
+    console.error("[Commission API Error] Submission was not confirmed by Google Apps Script.", {
+      status: appsScriptResponse.status,
+      scriptError: responseData?.error ?? responseData?.message ?? null,
+    });
+    return NextResponse.json({ success: false, error: UNCONFIRMED_ERROR }, { status: 502 });
   } catch (error) {
     console.error("[Commission API Internal Error]:", error);
     return NextResponse.json(

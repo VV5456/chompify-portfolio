@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -8,6 +8,9 @@ import { motion, AnimatePresence } from "framer-motion";
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Section to scroll to once the mobile menu has closed. Scrolling any earlier is
+  // cancelled, because Framer Motion restores the scroll position as the menu collapses.
+  const pendingScrollId = useRef<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -114,7 +117,10 @@ export default function Navigation() {
 
         {/* Mobile 3-Bar Burger Button (Only on Mobile) */}
         <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          onClick={() => {
+            pendingScrollId.current = null;
+            setMobileMenuOpen(!mobileMenuOpen);
+          }}
           className="md:hidden p-2 -mr-2 text-text hover:text-primary transition-colors focus:outline-none"
           aria-label="Toggle menu"
         >
@@ -127,7 +133,13 @@ export default function Navigation() {
       </div>
 
       {/* Mobile Navigation Dropdown Menu */}
-      <AnimatePresence>
+      <AnimatePresence
+        onExitComplete={() => {
+          const id = pendingScrollId.current;
+          pendingScrollId.current = null;
+          if (id) scrollTo(id);
+        }}
+      >
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
@@ -146,8 +158,8 @@ export default function Navigation() {
                 <button
                   key={item.id}
                   onClick={() => {
+                    pendingScrollId.current = item.id;
                     setMobileMenuOpen(false);
-                    scrollTo(item.id);
                   }}
                   className="flex items-center justify-between text-left text-text/90 hover:text-primary transition-colors py-2 border-b border-text/5 last:border-none"
                 >

@@ -38,7 +38,7 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 1,
     commissionStatus: "Personal Piece",
     description: "",
-    imageSrc: "/artworks/Jude & Cardan.png" 
+    imageSrc: "/artworks/Jude%20%26%20Cardan.png" 
   },
   { 
     id: "portrait", 

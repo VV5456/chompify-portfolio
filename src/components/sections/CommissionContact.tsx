@@ -19,6 +19,19 @@ const formSchema = z.object({
   referenceArtwork: z.string().trim().max(200, "Reference links are too long").optional(),
   additionalNotes: z.string().optional(),
   website: z.string().optional(),
+}).superRefine((data, ctx) => {
+  // Mirrors the server-side contact rules in /api/commission
+  const method = data.preferredContactMethod;
+  if (method === "Other" && !data.customPlatform) {
+    ctx.addIssue({ code: "custom", message: "Platform name is required", path: ["customPlatform"] });
+  }
+  if ((method === "Other" || method === "Threads" || method === "Instagram") && !data.contactHandle) {
+    ctx.addIssue({
+      code: "custom",
+      message: method === "Other" ? "Handle is required" : `Handle is required for ${method}`,
+      path: ["contactHandle"],
+    });
+  }
 });
 
 interface CommissionContactProps {
@@ -30,7 +43,7 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const { register, handleSubmit, setValue, watch, reset, formState: { errors } } = useForm<z.infer<typeof formSchema>>({
+  const { register, handleSubmit, setValue, watch, reset, clearErrors, formState: { errors } } = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       preferredContactMethod: "Email",
@@ -90,7 +103,7 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
       }
     } catch {
       setSubmitStatus("error");
-      setErrorMessage("Something went wrong while sending your inquiry. Please try again.");
+      setErrorMessage("We couldn't confirm that your inquiry was received. Please email chompifycomms@gmail.com instead.");
     } finally {
       setIsSubmitting(false);
     }
@@ -184,7 +197,10 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
                       <button
                         key={method}
                         type="button"
-                        onClick={() => setValue("preferredContactMethod", method)}
+                        onClick={() => {
+                          setValue("preferredContactMethod", method);
+                          clearErrors(["customPlatform", "contactHandle"]);
+                        }}
                         className={`py-1.5 px-2 text-xs font-sans rounded-xs border transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer text-center ${
                           isSelected
                             ? "bg-primary text-background border-primary font-semibold shadow-xs"
@@ -214,6 +230,7 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
                       className="w-full bg-surface border border-border p-3 text-sm focus:outline-none focus:border-primary transition-colors"
                       placeholder="e.g. Telegram / Bluesky"
                     />
+                    {errors.customPlatform && <span className="text-red-500 text-xs mt-1 block">{errors.customPlatform.message}</span>}
                   </div>
                   <div>
                     <label className="block text-xs uppercase tracking-wider text-text mb-1.5 font-medium truncate">
@@ -224,6 +241,7 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
                       className="w-full bg-surface border border-border p-3 text-sm focus:outline-none focus:border-primary transition-colors"
                       placeholder="e.g. @username"
                     />
+                    {errors.contactHandle && <span className="text-red-500 text-xs mt-1 block">{errors.contactHandle.message}</span>}
                   </div>
                 </div>
               ) : (
@@ -236,6 +254,7 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
                     className="w-full bg-surface border border-border p-3 text-sm focus:outline-none focus:border-primary transition-colors"
                     placeholder="e.g. @username"
                   />
+                  {errors.contactHandle && <span className="text-red-500 text-xs mt-1 block">{errors.contactHandle.message}</span>}
                 </div>
               )}
             </div>

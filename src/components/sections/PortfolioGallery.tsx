@@ -72,6 +72,8 @@ export default function PortfolioGallery({ onSelectSimilar }: PortfolioGalleryPr
 
   const isInteracting = useRef(false);
   const isMouseDown = useRef(false);
+  const mouseDownX = useRef(0);
+  const didDrag = useRef(false);
 
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
@@ -157,6 +159,8 @@ export default function PortfolioGallery({ onSelectSimilar }: PortfolioGalleryPr
   // Mouse drag handlers for desktop
   const handleMouseDown = (e: React.MouseEvent) => {
     isMouseDown.current = true;
+    mouseDownX.current = e.clientX;
+    didDrag.current = false;
     lastXRef.current = e.clientX;
     lastTimeTrackRef.current = performance.now();
     trackedVelocityRef.current = 0;
@@ -165,6 +169,7 @@ export default function PortfolioGallery({ onSelectSimilar }: PortfolioGalleryPr
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!isMouseDown.current) return;
     e.preventDefault();
+    if (Math.abs(e.clientX - mouseDownX.current) > 5) didDrag.current = true;
     const dx = e.clientX - lastXRef.current;
     lastXRef.current = e.clientX;
 
@@ -187,6 +192,14 @@ export default function PortfolioGallery({ onSelectSimilar }: PortfolioGalleryPr
       if (Math.abs(initialVelocity) > 20) {
         currentVelocityRef.current = initialVelocity;
       }
+    }
+  };
+
+  // Releasing the mouse after a drag also fires a click — don't open the artwork for it
+  const handleClickCapture = (e: React.MouseEvent) => {
+    if (didDrag.current) {
+      e.stopPropagation();
+      didDrag.current = false;
     }
   };
 
@@ -622,6 +635,7 @@ const SKETCH_ELEMENTS = [
           onMouseUp={handleMouseLeaveOrUp}
           onMouseLeave={handleMouseLeaveOrUp}
           onMouseMove={handleMouseMove}
+          onClickCapture={handleClickCapture}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
