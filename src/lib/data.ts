@@ -7,6 +7,8 @@ export interface Artwork {
   commissionStatus: "Available for Commission" | "Commissioned Work" | "Personal Piece";
   description: string;
   imageSrc: string;
+  width: number; // Image size in pixels, so the gallery can show it uncropped
+  height: number;
 }
 
 export const ARTWORKS: Artwork[] = [
@@ -18,7 +20,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 1,
     commissionStatus: "Personal Piece",
     description: "An elegant character study featuring ornate regal details, rich warm tones, and intricate digital textures.",
-    imageSrc: "/artworks/Royal.JPG" 
+    imageSrc: "/artworks/Royal.JPG",
+    width: 1206,
+    height: 1557
   },
   { 
     id: "river-walk", 
@@ -28,7 +32,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 2,
     commissionStatus: "Personal Piece",
     description: "Atmospheric landscape composition exploring serene water reflections and peaceful natural surroundings.",
-    imageSrc: "/artworks/River Walk.JPG" 
+    imageSrc: "/artworks/River Walk.JPG",
+    width: 1206,
+    height: 1878
   },
   { 
     id: "jude-and-cardan", 
@@ -38,7 +44,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 1,
     commissionStatus: "Personal Piece",
     description: "",
-    imageSrc: "/artworks/Jude%20%26%20Cardan.png" 
+    imageSrc: "/artworks/Jude%20%26%20Cardan.png",
+    width: 1838,
+    height: 2254
   },
   { 
     id: "portrait", 
@@ -48,7 +56,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 1,
     commissionStatus: "Commissioned Work",
     description: "Captivating portrait illustration focusing on expressive facial lighting and smooth color transitions.",
-    imageSrc: "/artworks/Portrait.JPG" 
+    imageSrc: "/artworks/Portrait.JPG",
+    width: 1206,
+    height: 1638
   },
   { 
     id: "ravana", 
@@ -58,7 +68,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 1,
     commissionStatus: "Commissioned Work",
     description: "A dramatic narrative illustration depicting a mother protecting her child within a grand palace hall, confronting the imposing figure of Ravana.",
-    imageSrc: "/artworks/Ravana.jpg" 
+    imageSrc: "/artworks/Ravana.jpg",
+    width: 2223,
+    height: 3049
   },
   { 
     id: "img-0005", 
@@ -68,7 +80,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 1,
     commissionStatus: "Commissioned Work",
     description: "Expressive character portrait featuring rich velvet tones and luminous digital brushwork.",
-    imageSrc: "/artworks/IMG_0005.JPG" 
+    imageSrc: "/artworks/IMG_0005.JPG",
+    width: 1206,
+    height: 1820
   },
   { 
     id: "img-0927", 
@@ -78,7 +92,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 2,
     commissionStatus: "Commissioned Work",
     description: "Atmospheric illustration exploring warm sunlight reflections and delicate linework.",
-    imageSrc: "/artworks/IMG_0927.PNG" 
+    imageSrc: "/artworks/IMG_0927.PNG",
+    width: 2048,
+    height: 2048
   },
   { 
     id: "img-0929", 
@@ -88,7 +104,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 3,
     commissionStatus: "Commissioned Work",
     description: "Luminous character concept painting painted with warm golden accents.",
-    imageSrc: "/artworks/IMG_0929.PNG" 
+    imageSrc: "/artworks/IMG_0929.PNG",
+    width: 1826,
+    height: 2048
   },
   { 
     id: "img-0930", 
@@ -98,7 +116,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 3,
     commissionStatus: "Personal Piece",
     description: "Dramatic lighting exploration blending high-contrast shadow play with organic forms.",
-    imageSrc: "/artworks/IMG_0930.PNG" 
+    imageSrc: "/artworks/IMG_0930.PNG",
+    width: 2048,
+    height: 2048
   },
   { 
     id: "img-0931", 
@@ -108,7 +128,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 2,
     commissionStatus: "Personal Piece",
     description: "Enchanting character portrait painted with rich color palettes and soft atmospheric depth.",
-    imageSrc: "/artworks/IMG_0931.PNG" 
+    imageSrc: "/artworks/IMG_0931.PNG",
+    width: 2048,
+    height: 2048
   },
   { 
     id: "img-0933", 
@@ -118,7 +140,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 1,
     commissionStatus: "Commissioned Work",
     description: "Vibrant visual story capturing summer highlights and smooth color transitions.",
-    imageSrc: "/artworks/IMG_0933.PNG" 
+    imageSrc: "/artworks/IMG_0933.PNG",
+    width: 1740,
+    height: 1917
   },
   { 
     id: "img-0935", 
@@ -128,7 +152,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 1,
     commissionStatus: "Personal Piece",
     description: "Stylized character art exploring warm afternoon light and expressive digital linework.",
-    imageSrc: "/artworks/IMG_0935.PNG" 
+    imageSrc: "/artworks/IMG_0935.PNG",
+    width: 2048,
+    height: 2048
   },
   { 
     id: "img-0961", 
@@ -138,7 +164,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 2,
     commissionStatus: "Commissioned Work",
     description: "Stylized portrait painting depicting soft cosmic lighting and ambient atmosphere.",
-    imageSrc: "/artworks/IMG_0961.PNG" 
+    imageSrc: "/artworks/IMG_0961.PNG",
+    width: 1589,
+    height: 2114
   },
   { 
     id: "img-1023", 
@@ -148,7 +176,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 3,
     commissionStatus: "Commissioned Work",
     description: "Quiet contemplative scene featuring delicate floral elements and subtle pastel hues.",
-    imageSrc: "/artworks/IMG_1023.PNG" 
+    imageSrc: "/artworks/IMG_1023.PNG",
+    width: 2366,
+    height: 1956
   },
   { 
     id: "img-1129", 
@@ -158,7 +188,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 2,
     commissionStatus: "Commissioned Work",
     description: "Rich narrative artwork depicting magical atmosphere and stylized environment lighting.",
-    imageSrc: "/artworks/IMG_1129.png" 
+    imageSrc: "/artworks/IMG_1129.png",
+    width: 2265,
+    height: 2922
   },
   { 
     id: "img-1150", 
@@ -168,7 +200,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 2,
     commissionStatus: "Commissioned Work",
     description: "Vibrant fantasy illustration with glowing ethereal accents and luminous character design.",
-    imageSrc: "/artworks/IMG_1150.PNG" 
+    imageSrc: "/artworks/IMG_1150.PNG",
+    width: 4169,
+    height: 4309
   },
   { 
     id: "img-1177", 
@@ -178,7 +212,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 1,
     commissionStatus: "Commissioned Work",
     description: "",
-    imageSrc: "/artworks/IMG_1177.png" 
+    imageSrc: "/artworks/IMG_1177.png",
+    width: 1812,
+    height: 3006
   },
   { 
     id: "blue-hair", 
@@ -188,7 +224,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 1,
     commissionStatus: "Commissioned Work",
     description: "Captivating portrait illustration featuring vibrant blue hair, expressive facial lighting, and smooth color transitions.",
-    imageSrc: "/artworks/Blue Hair.jpg" 
+    imageSrc: "/artworks/Blue Hair.jpg",
+    width: 1641,
+    height: 2320
   },
   { 
     id: "untitled-artwork-3", 
@@ -198,7 +236,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 2,
     commissionStatus: "Commissioned Work",
     description: "",
-    imageSrc: "/artworks/Untitled_Artwork(3).png" 
+    imageSrc: "/artworks/Untitled_Artwork(3).png",
+    width: 3814,
+    height: 4684
   },
   { 
     id: "untitled-artwork-5", 
@@ -208,7 +248,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 3,
     commissionStatus: "Commissioned Work",
     description: "",
-    imageSrc: "/artworks/Untitled_Artwork(5).png" 
+    imageSrc: "/artworks/Untitled_Artwork(5).png",
+    width: 3508,
+    height: 4003
   },
   { 
     id: "untitled-artwork-7", 
@@ -218,7 +260,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 1,
     commissionStatus: "Commissioned Work",
     description: "",
-    imageSrc: "/artworks/Untitled_Artwork(7).png" 
+    imageSrc: "/artworks/Untitled_Artwork(7).png",
+    width: 3677,
+    height: 4717
   },
   { 
     id: "untitled-artwork-main", 
@@ -228,7 +272,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 1,
     commissionStatus: "Commissioned Work",
     description: "High-detail digital artwork highlighting cinematic composition and expressive color choices.",
-    imageSrc: "/artworks/Untitled_Artwork.png" 
+    imageSrc: "/artworks/Untitled_Artwork.png",
+    width: 3508,
+    height: 4961
   },
   { 
     id: "untitled-artwork-1", 
@@ -238,7 +284,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 2,
     commissionStatus: "Commissioned Work",
     description: "Soft ambient illustration capturing dawn light over gentle architectural contours.",
-    imageSrc: "/artworks/Untitled_Artwork(1).png" 
+    imageSrc: "/artworks/Untitled_Artwork(1).png",
+    width: 2223,
+    height: 3049
   },
   { 
     id: "untitled-artwork-2", 
@@ -248,7 +296,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 3,
     commissionStatus: "Commissioned Work",
     description: "Dynamic visual piece emphasizing strong silhouettes and vibrant accent colors.",
-    imageSrc: "/artworks/Untitled_Artwork(2).png" 
+    imageSrc: "/artworks/Untitled_Artwork(2).png",
+    width: 2028,
+    height: 2716
   },
   { 
     id: "a1dff15b", 
@@ -258,7 +308,9 @@ export const ARTWORKS: Artwork[] = [
     depthLayer: 3,
     commissionStatus: "Commissioned Work",
     description: "Intricate concept design exploring architectural depth and narrative storytelling.",
-    imageSrc: "/artworks/A1DFF15B-55C6-48D4-9898-802A8C26E8DE.jpg" 
+    imageSrc: "/artworks/A1DFF15B-55C6-48D4-9898-802A8C26E8DE.jpg",
+    width: 2160,
+    height: 2713
   }
 ];
 

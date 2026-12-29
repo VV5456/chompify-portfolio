@@ -31,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${outfit.variable} scroll-smooth`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${playfair.variable} ${outfit.variable} scroll-smooth`}>
       <body className="font-sans bg-background text-text selection:bg-primary/20">{children}</body>
     </html>
   );

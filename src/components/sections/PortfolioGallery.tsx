@@ -4,6 +4,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion"
 import { useState, useRef, useEffect } from "react";
 import { ARTWORKS, Artwork } from "@/lib/data";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Sparkles, X } from "lucide-react";
 
 interface PortfolioGalleryProps {
@@ -618,7 +619,7 @@ const SKETCH_ELEMENTS = [
       </div>
 
       {/* SECTION 2: Infinite Horizontal Artwork Marquee Banner (Deep Mahogany #611f10 Stream) */}
-      <div id="portfolio-marquee" className="w-screen relative left-1/2 -translate-x-1/2 my-20 md:my-32 py-20 md:py-28 bg-[#611f10] text-background overflow-hidden border-y border-[#611f10]/30 shadow-xl scroll-mt-20 md:scroll-mt-24">
+      <div id="portfolio-marquee" className="w-screen relative left-1/2 -translate-x-1/2 my-20 md:my-32 pt-20 pb-16 md:pt-28 md:pb-20 bg-[#611f10] text-background overflow-hidden border-y border-[#611f10]/30 shadow-xl scroll-mt-20 md:scroll-mt-24">
         <div className="max-w-[1550px] mx-auto px-6 md:px-12 mb-8 md:mb-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 sm:gap-0 font-mono text-[11px] sm:text-xs text-background/80 uppercase tracking-widest">
           <span className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-background animate-pulse shrink-0" />
@@ -686,6 +687,19 @@ const SKETCH_ELEMENTS = [
               );
             })}
           </div>
+        </div>
+
+        {/* Full Gallery Link */}
+        <div className="max-w-[1550px] mx-auto px-6 md:px-12 mt-5 md:mt-9 flex items-center gap-4 md:gap-8">
+          <span className="flex-1 h-px bg-background/20" />
+          <Link
+            href="/gallery"
+            className="group min-h-12 px-6 md:px-9 flex items-center gap-3 border border-background/50 text-background hover:bg-background hover:text-[#611f10] transition-all duration-300 font-sans text-[11px] font-semibold uppercase tracking-widest whitespace-nowrap rounded-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-background/70"
+          >
+            <span>View Full Gallery</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.5} />
+          </Link>
+          <span className="flex-1 h-px bg-background/20" />
         </div>
       </div>
 

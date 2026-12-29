@@ -49,7 +49,11 @@ export default function TermsOfService() {
               <ul className="space-y-1 font-sans text-xs md:text-sm text-text/85 leading-relaxed">
                 <li className="flex items-start gap-1.5">
                   <span className="text-primary font-bold select-none">•</span>
-                  <span><strong className="text-primary font-semibold">Half payment</strong> upfront as safety deposit.</span>
+                  <span><strong className="text-primary font-semibold">Full payment</strong> required upfront for order totals under <strong className="text-primary font-semibold">$80</strong>.</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="text-primary font-bold select-none">•</span>
+                  <span><strong className="text-primary font-semibold">Half payment</strong> upfront as safety deposit for orders of $80 or more.</span>
                 </li>
                 <li className="flex items-start gap-1.5">
                   <span className="text-primary font-bold select-none">•</span>
@@ -84,7 +88,7 @@ export default function TermsOfService() {
               <ul className="space-y-1 font-sans text-xs md:text-sm text-text/85 leading-relaxed">
                 <li className="flex items-start gap-1.5">
                   <span className="text-primary font-bold select-none">•</span>
-                  <span><strong className="text-primary font-semibold">Minor revisions</strong> included during sketch stage.</span>
+                  <span><strong className="text-primary font-semibold">Up to 3 minor revisions</strong> included during sketch stage.</span>
                 </li>
                 <li className="flex items-start gap-1.5">
                   <span className="text-primary font-bold select-none">•</span>
@@ -175,6 +179,10 @@ export default function TermsOfService() {
                 <li className="flex items-start gap-1.5">
                   <span className="text-primary font-bold select-none">•</span>
                   <span><strong className="text-primary font-semibold">Merchandise License (+40%)</strong></span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="text-primary font-bold select-none">•</span>
+                  <span><strong className="text-primary font-semibold">No AI use:</strong> artwork may not be fed into AI tools or used to train AI models.</span>
                 </li>
               </ul>
             </div>

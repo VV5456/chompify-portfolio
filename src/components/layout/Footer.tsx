@@ -1,52 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { scrollToSection } from "@/lib/sections";
 
 export default function Footer() {
-  const scrollTo = (id: string) => {
-    if (id === "portfolio") {
-      const el = document.getElementById("portfolio-marquee") || document.getElementById("portfolio");
-      if (el) {
-        const navbarOffset = 60;
-        const elementTop = el.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({
-          top: elementTop - navbarOffset,
-          behavior: "smooth"
-        });
-        return;
-      }
-    }
-
-    if (id === "pricing") {
-      const el = document.getElementById("pricing-grid") || document.getElementById("pricing");
-      if (el) {
-        const navbarOffset = 90;
-        const elementTop = el.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({
-          top: elementTop - navbarOffset,
-          behavior: "smooth"
-        });
-        return;
-      }
-    }
-
-    if (id === "contact") {
-      const el = document.getElementById("contact");
-      if (el) {
-        const navbarOffset = 70;
-        const elementTop = el.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({
-          top: elementTop - navbarOffset,
-          behavior: "smooth"
-        });
-        return;
-      }
-    }
-
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
+  // On the homepage, scroll smoothly. From other pages, the link opens the homepage at that section.
+  const handleSectionClick = (e: React.MouseEvent, id: string) => {
+    if (scrollToSection(id)) e.preventDefault();
   };
 
   return (
@@ -73,40 +34,45 @@ export default function Footer() {
             <div className="space-y-3">
               <span className="font-mono text-muted/50 block mb-2">Navigation</span>
               <div>
-                <a 
-                  href="#portfolio-marquee" 
-                  onClick={(e) => { e.preventDefault(); scrollTo("portfolio"); }}
+                <Link
+                  href="/#portfolio"
+                  onClick={(e) => handleSectionClick(e, "portfolio")}
                   className="text-text/80 hover:text-primary transition-colors cursor-pointer"
                 >
                   Portfolio
-                </a>
+                </Link>
               </div>
               <div>
-                <a 
-                  href="#pricing" 
-                  onClick={(e) => { e.preventDefault(); scrollTo("pricing"); }}
+                <Link href="/gallery" className="text-text/80 hover:text-primary transition-colors">
+                  Gallery
+                </Link>
+              </div>
+              <div>
+                <Link
+                  href="/#pricing"
+                  onClick={(e) => handleSectionClick(e, "pricing")}
                   className="text-text/80 hover:text-primary transition-colors cursor-pointer"
                 >
                   Pricing
-                </a>
+                </Link>
               </div>
               <div>
-                <a 
-                  href="#contact" 
-                  onClick={(e) => { e.preventDefault(); scrollTo("contact"); }}
+                <Link
+                  href="/#contact"
+                  onClick={(e) => handleSectionClick(e, "contact")}
                   className="text-text/80 hover:text-primary transition-colors cursor-pointer"
                 >
                   Commission
-                </a>
+                </Link>
               </div>
               <div>
-                <a 
-                  href="#about" 
-                  onClick={(e) => { e.preventDefault(); scrollTo("about"); }}
+                <Link
+                  href="/#about"
+                  onClick={(e) => handleSectionClick(e, "about")}
                   className="text-text/80 hover:text-primary transition-colors cursor-pointer"
                 >
                   About
-                </a>
+                </Link>
               </div>
             </div>
 
