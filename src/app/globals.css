@@ -160,3 +160,99 @@ body {
     }
   }
 }
+
+/* Hero sketches: every one floats along its own path, with a movement that suits the object.
+   Up/down and side-to-side run at different speeds, so the path never visibly repeats. */
+.sketch-drift {
+  --reach: clamp(9px, 1.1vw, 16px);
+  animation:
+    sketch-rise var(--drift-time) ease-in-out infinite alternate,
+    sketch-wander calc(var(--drift-time) * 1.63) ease-in-out infinite alternate;
+  /* Starts part-way through, so the sketches are never in step */
+  animation-delay: calc(var(--drift-time) * -0.6), calc(var(--drift-time) * -1.1);
+}
+
+.sketch-swing,
+.sketch-sway,
+.sketch-turn,
+.sketch-flap,
+.sketch-glide,
+.sketch-breathe,
+.sketch-hover,
+.sketch-candle,
+.sketch-twinkle {
+  position: relative;
+  animation: var(--pace) ease-in-out calc(var(--pace) * -0.5) infinite alternate;
+}
+
+.sketch-swing { animation-name: sketch-rotate; --angle: 15deg; transform-origin: 50% 6%; }
+.sketch-sway { animation-name: sketch-rotate; --angle: 8deg; transform-origin: 50% 70%; }
+.sketch-candle { animation-name: sketch-rotate; --angle: 3.5deg; transform-origin: 50% 100%; }
+.sketch-hover { animation-name: sketch-rotate, sketch-swell; --angle: 6deg; }
+.sketch-breathe { animation-name: sketch-rotate, sketch-swell; --angle: 9deg; }
+.sketch-glide { animation-name: sketch-glide; }
+.sketch-turn { animation-name: sketch-turn; }
+.sketch-flap { animation-name: sketch-flap; transform-origin: 50% 25%; }
+.sketch-twinkle { animation-name: sketch-twinkle; }
+.sketch-flame { animation: sketch-flame 1.7s ease-in-out infinite; }
+
+@keyframes sketch-rise {
+  from { translate: 0 calc(var(--reach) * -1); }
+  to { translate: 0 var(--reach); }
+}
+
+@keyframes sketch-wander {
+  from { transform: translateX(calc(var(--reach) * -0.8)); }
+  to { transform: translateX(calc(var(--reach) * 0.8)); }
+}
+
+@keyframes sketch-rotate {
+  from { rotate: calc(var(--angle) * -1); }
+  to { rotate: var(--angle); }
+}
+
+@keyframes sketch-swell {
+  from { scale: 0.94; }
+  to { scale: 1.07; }
+}
+
+@keyframes sketch-glide {
+  from { transform: translateX(-20%); }
+  to { transform: translateX(20%); }
+}
+
+@keyframes sketch-turn {
+  from { transform: perspective(420px) rotateY(-42deg); }
+  to { transform: perspective(420px) rotateY(42deg); }
+}
+
+@keyframes sketch-flap {
+  from { transform: perspective(320px) rotateX(-14deg) scaleX(1.06); }
+  to { transform: perspective(320px) rotateX(46deg) scaleX(0.94); }
+}
+
+@keyframes sketch-twinkle {
+  from { opacity: 0.35; scale: 0.75; rotate: -20deg; }
+  to { opacity: 1; scale: 1.25; rotate: 25deg; }
+}
+
+@keyframes sketch-flame {
+  0%, 100% { transform: none; }
+  14% { transform: scale(0.94, 1.14) skewX(-5deg); }
+  31% { transform: scale(1.06, 0.88) skewX(4deg); }
+  46% { transform: scale(0.96, 1.2) skewX(7deg); }
+  63% { transform: scale(1.04, 0.94) skewX(-6deg); }
+  82% { transform: scale(0.95, 1.1) skewX(3deg); }
+}
+
+/* Visitors who ask their device for less motion get only a slow, small float */
+@media (prefers-reduced-motion: reduce) {
+  .sketch-drift {
+    --reach: 4px;
+    animation-name: sketch-rise, none;
+  }
+
+  [class*="sketch-"]:not(.sketch-drift) {
+    animation: none;
+  }
+}
