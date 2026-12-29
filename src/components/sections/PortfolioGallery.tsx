@@ -445,7 +445,7 @@ const SKETCH_ELEMENTS = [
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 font-mono text-[9px] sm:text-[10px] text-[#C4B8A5]/80 uppercase tracking-[0.24em] pointer-events-none select-none z-10 whitespace-nowrap"
+          className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 font-mono text-[9px] sm:text-[10px] text-muted/80 uppercase tracking-[0.24em] pointer-events-none select-none z-10 whitespace-nowrap"
         >
           <div>
             <span className="sm:hidden">Tap or hover elements to explore sketches</span>
@@ -486,12 +486,12 @@ const SKETCH_ELEMENTS = [
               style={{ y: logoY }}
               initial={{ opacity: 0, scale: 0.7 }}
               animate={{ 
-                opacity: isItemActive ? 0.95 : [0.20, 0.32, 0.20], 
+                opacity: isItemActive ? 0.95 : [0.32, 0.45, 0.32], 
                 scale: isItemActive ? 1.15 : 1,
                 translateY: item.floatY
               }}
               whileHover={{ 
-                opacity: 0.8, 
+                opacity: 0.95, 
                 scale: 1.12, 
                 transition: { duration: 0.25, ease: "easeOut" } 
               }}
@@ -505,7 +505,7 @@ const SKETCH_ELEMENTS = [
                 setActiveSketchId(prev => prev === item.id ? null : item.id);
               }}
               className={`absolute ${item.className} ${
-                isItemActive ? "opacity-95 z-30 scale-115" : "opacity-20 hover:opacity-85 z-20 hover:z-30"
+                isItemActive ? "opacity-95 z-30 scale-115" : "opacity-30 hover:opacity-95 z-20 hover:z-30"
               } transition-all cursor-pointer pointer-events-auto group/sketch will-change-transform`}
             >
               <Image 
@@ -514,11 +514,7 @@ const SKETCH_ELEMENTS = [
                 width={160}
                 height={160}
                 unoptimized
-                className={`w-full h-auto object-contain select-none pointer-events-none filter transition-all duration-300 ${
-                  isItemActive 
-                    ? "contrast-140 brightness-80" 
-                    : "contrast-110 brightness-95 group-hover/sketch:contrast-135 group-hover/sketch:brightness-85"
-                }`}
+                className="w-full h-auto object-contain select-none pointer-events-none brightness-0 invert"
               />
             </motion.div>
           );
@@ -530,7 +526,7 @@ const SKETCH_ELEMENTS = [
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1 }}
-          className="absolute top-[18%] left-[14%] sm:left-[16%] md:left-[18%] text-amber-700/50 hidden sm:block pointer-events-none z-10"
+          className="absolute top-[18%] left-[14%] sm:left-[16%] md:left-[18%] text-accent/70 hidden sm:block pointer-events-none z-10"
         >
           <Sparkles className="w-5 h-5 animate-pulse" />
         </motion.div>
@@ -539,7 +535,7 @@ const SKETCH_ELEMENTS = [
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.3 }}
-          className="absolute bottom-[18%] right-[14%] sm:right-[16%] md:right-[18%] text-amber-700/50 hidden sm:block pointer-events-none z-10"
+          className="absolute bottom-[18%] right-[14%] sm:right-[16%] md:right-[18%] text-accent/70 hidden sm:block pointer-events-none z-10"
         >
           <Sparkles className="w-6 h-6 animate-pulse" />
         </motion.div>
@@ -557,7 +553,7 @@ const SKETCH_ELEMENTS = [
             src="/artworks/BrandLogo.PNG"
             alt="Chompify Brand Logo"
             fill
-            className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.01] pointer-events-auto"
+            className="object-contain object-center brightness-0 invert transition-transform duration-500 group-hover:scale-[1.01] pointer-events-auto"
             priority
           />
         </motion.div>
@@ -588,7 +584,7 @@ const SKETCH_ELEMENTS = [
               tabIndex={0}
               role="button"
               aria-label={`View details for artwork ${art.title}`}
-              className="group cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 rounded-xs"
+              className="group cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background rounded-xs"
             >
               <div className="relative w-full aspect-[4/5] bg-surface overflow-hidden rounded-xs border border-text/5 group-hover:border-primary/30 transition-colors duration-300">
                 <Image 
@@ -598,7 +594,7 @@ const SKETCH_ELEMENTS = [
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
-                <div className="absolute inset-0 bg-text/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <div className="absolute inset-0 bg-shade/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <span className="bg-background/95 text-text font-sans text-xs uppercase tracking-widest px-4 py-2 rounded-full shadow-md flex items-center gap-1.5 font-medium">
                     View Work <ArrowRight className="w-3.5 h-3.5 text-primary" />
                   </span>
@@ -618,8 +614,8 @@ const SKETCH_ELEMENTS = [
         </div>
       </div>
 
-      {/* SECTION 2: Infinite Horizontal Artwork Marquee Banner (Deep Mahogany #611f10 Stream) */}
-      <div id="portfolio-marquee" className="w-screen relative left-1/2 -translate-x-1/2 my-20 md:my-32 pt-20 pb-16 md:pt-28 md:pb-20 bg-[#611f10] text-background overflow-hidden border-y border-[#611f10]/30 shadow-xl scroll-mt-20 md:scroll-mt-24">
+      {/* SECTION 2: Infinite Horizontal Artwork Marquee Banner (Dusty Rose Stream) */}
+      <div id="portfolio-marquee" className="w-screen relative left-1/2 -translate-x-1/2 my-20 md:my-32 pt-20 pb-16 md:pt-28 md:pb-20 rose-wash text-background overflow-hidden border-y border-background/30 shadow-xl scroll-mt-20 md:scroll-mt-24">
         <div className="max-w-[1550px] mx-auto px-6 md:px-12 mb-8 md:mb-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 sm:gap-0 font-mono text-[11px] sm:text-xs text-background/80 uppercase tracking-widest">
           <span className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-background animate-pulse shrink-0" />
@@ -664,7 +660,7 @@ const SKETCH_ELEMENTS = [
                   aria-label={`View details for artwork ${art.title}`}
                   className={`group cursor-pointer flex-none w-[240px] sm:w-[300px] md:w-[360px] ${variation.margin} ${variation.offset} transition-transform duration-500 focus:outline-none focus:ring-2 focus:ring-background/60 rounded-xs`}
                 >
-                  <div className={`relative w-full ${variation.aspect} ${variation.scale} bg-background/10 overflow-hidden rounded-xs border border-white/25 group-hover:border-background transition-all duration-300 shadow-xl`}>
+                  <div className={`relative w-full ${variation.aspect} ${variation.scale} bg-background/10 overflow-hidden rounded-xs border border-background/18 group-hover:border-background transition-all duration-300 shadow-xl`}>
                     <Image 
                       src={art.imageSrc} 
                       alt={art.title}
@@ -674,7 +670,7 @@ const SKETCH_ELEMENTS = [
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.03] pointer-events-none"
                       sizes="(max-width: 640px) 240px, (max-width: 1024px) 300px, 360px"
                     />
-                    <div className="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-shade/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                       <span className="bg-background text-text font-sans text-xs uppercase tracking-widest px-4 py-2 rounded-full shadow-md flex items-center gap-1.5 font-medium">
                         Explore <ArrowRight className="w-3.5 h-3.5 text-primary" />
                       </span>
@@ -694,7 +690,7 @@ const SKETCH_ELEMENTS = [
           <span className="flex-1 h-px bg-background/20" />
           <Link
             href="/gallery"
-            className="group min-h-12 px-6 md:px-9 flex items-center gap-3 border border-background/50 text-background hover:bg-background hover:text-[#611f10] transition-all duration-300 font-sans text-[11px] font-semibold uppercase tracking-widest whitespace-nowrap rounded-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-background/70"
+            className="group min-h-12 px-6 md:px-9 flex items-center gap-3 border border-background/50 text-background hover:bg-background hover:text-text transition-all duration-300 font-sans text-[11px] font-semibold uppercase tracking-widest whitespace-nowrap rounded-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-background/70"
           >
             <span>View Full Gallery</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.5} />
@@ -757,7 +753,7 @@ const SKETCH_ELEMENTS = [
               tabIndex={0}
               role="button"
               aria-label={`View details for artwork ${featuredArtwork.title}`}
-              className="lg:col-span-7 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 rounded-xs"
+              className="lg:col-span-7 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background rounded-xs"
             >
               <div className="relative w-full aspect-[3/4] sm:aspect-[4/5] bg-surface overflow-hidden rounded-xs border border-text/10 group-hover:border-primary/30 shadow-lg transition-colors duration-300">
                 <Image 
@@ -768,7 +764,7 @@ const SKETCH_ELEMENTS = [
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   priority
                 />
-                <div className="absolute inset-0 bg-text/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <div className="absolute inset-0 bg-shade/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <span className="bg-background/95 text-text font-sans text-xs uppercase tracking-widest px-5 py-2.5 rounded-full shadow-md flex items-center gap-2 font-medium">
                     View Details <ArrowRight className="w-3.5 h-3.5 text-primary" />
                   </span>
@@ -794,7 +790,7 @@ const SKETCH_ELEMENTS = [
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-text/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 md:p-8 overflow-y-auto"
+            className="fixed inset-0 z-[100] bg-shade/72 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 md:p-8 overflow-y-auto"
             onClick={() => setActiveArtwork(null)}
           >
             <motion.div 
@@ -803,62 +799,65 @@ const SKETCH_ELEMENTS = [
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-background border border-border max-w-4xl w-full max-h-[85vh] sm:max-h-[90vh] overflow-y-auto rounded-sm p-4 sm:p-6 md:p-10 shadow-2xl relative flex flex-col md:flex-row gap-6 md:gap-8 my-auto"
+              className="rose-panel storybook-frame border max-w-4xl w-full max-h-[85vh] sm:max-h-[90vh] rounded-sm my-auto flex overflow-hidden"
             >
-              {/* Top-Right Close Button for Modal */}
-              <button 
-                onClick={() => setActiveArtwork(null)}
-                className="absolute top-3 right-3 md:top-4 md:right-4 text-text hover:text-primary p-2 rounded-full bg-background/90 md:bg-transparent border border-border md:border-none shadow-md md:shadow-none transition-colors z-50 cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X className="w-6 h-6" />
-              </button>
+              {/* Scrolls inside the panel, so the frame stays in place on short screens */}
+              <div className="relative w-full overflow-y-auto no-scrollbar p-4 sm:p-6 md:p-10 flex flex-col md:flex-row gap-6 md:gap-8">
+                {/* Top-Right Close Button for Modal */}
+                <button 
+                  onClick={() => setActiveArtwork(null)}
+                  className="absolute top-3 right-3 md:top-4 md:right-4 text-text hover:text-primary p-2 rounded-full bg-background/90 md:bg-transparent border border-border md:border-none shadow-md md:shadow-none transition-colors z-50 cursor-pointer"
+                  aria-label="Close modal"
+                >
+                  <X className="w-6 h-6" />
+                </button>
 
-              {/* Uncropped Full Artwork Image Frame */}
-              <div className="md:w-1/2 relative w-full aspect-[4/5] min-h-[360px] sm:min-h-[440px] md:min-h-[480px] bg-surface/60 overflow-hidden rounded-sm border border-border flex items-center justify-center shrink-0">
-                <Image 
-                  src={activeArtwork.imageSrc} 
-                  alt={activeArtwork.title}
-                  fill
-                  className="object-contain p-1.5"
-                  sizes="(max-width: 768px) 100vw, 500px"
-                  priority
-                />
-              </div>
-
-              {/* Artwork Text & Details Content */}
-              <div className="md:w-1/2 flex flex-col justify-between pt-2 md:pt-0">
-                <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-surface text-primary font-sans text-xs font-medium uppercase tracking-wider rounded-full mb-4 border border-border">
-                    <Sparkles className="w-3 h-3" />
-                    {activeArtwork.commissionStatus}
-                  </div>
-                  <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-text mb-2 font-normal">{activeArtwork.title}</h2>
-                  <div className="font-sans text-sm text-muted mb-4 md:mb-6 flex items-center gap-4">
-                    <span>{activeArtwork.medium}</span>
-                    <span>•</span>
-                    <span>{activeArtwork.year}</span>
-                  </div>
+                {/* Uncropped Full Artwork Image Frame */}
+                <div className="md:w-1/2 relative w-full aspect-[4/5] min-h-[360px] sm:min-h-[440px] md:min-h-[480px] bg-surface/60 overflow-hidden rounded-sm border border-border flex items-center justify-center shrink-0">
+                  <Image 
+                    src={activeArtwork.imageSrc} 
+                    alt={activeArtwork.title}
+                    fill
+                    className="object-contain p-1.5"
+                    sizes="(max-width: 768px) 100vw, 500px"
+                    priority
+                  />
                 </div>
 
-                <div className="border-t border-border pt-5 mt-2 space-y-2.5">
-                  <button 
-                    onClick={() => handleGetSimilar(activeArtwork)}
-                    className="w-full py-3.5 md:py-4 bg-primary text-background font-sans uppercase tracking-widest text-xs md:text-sm font-medium hover:bg-primary/90 transition-colors duration-300 flex items-center justify-center gap-2 shadow-md"
-                  >
-                    <span>Get Something Similar</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => setActiveArtwork(null)}
-                    className="w-full py-3 bg-surface text-text font-sans uppercase tracking-widest text-xs font-medium hover:bg-surface/80 transition-colors duration-300 md:hidden flex items-center justify-center gap-1.5 border border-border rounded-xs"
-                  >
-                    <X className="w-4 h-4 text-primary" />
-                    <span>Close View</span>
-                  </button>
-                  <p className="text-center text-xs text-muted font-sans mt-2">
-                    Directs you to the commission form with this piece as reference.
-                  </p>
+                {/* Artwork Text & Details Content */}
+                <div className="md:w-1/2 flex flex-col justify-between pt-2 md:pt-0">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-surface text-primary font-sans text-xs font-medium uppercase tracking-wider rounded-full mb-4 border border-border">
+                      <Sparkles className="w-3 h-3" />
+                      {activeArtwork.commissionStatus}
+                    </div>
+                    <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-text mb-2 font-normal">{activeArtwork.title}</h2>
+                    <div className="font-sans text-sm text-muted mb-4 md:mb-6 flex items-center gap-4">
+                      <span>{activeArtwork.medium}</span>
+                      <span>•</span>
+                      <span>{activeArtwork.year}</span>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-border pt-5 mt-2 space-y-2.5">
+                    <button 
+                      onClick={() => handleGetSimilar(activeArtwork)}
+                      className="w-full py-3.5 md:py-4 wine-button font-sans uppercase tracking-widest text-xs md:text-sm font-medium transition duration-300 flex items-center justify-center gap-2 shadow-md"
+                    >
+                      <span>Get Something Similar</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => setActiveArtwork(null)}
+                      className="w-full py-3 bg-surface text-text font-sans uppercase tracking-widest text-xs font-medium hover:bg-surface/80 transition-colors duration-300 md:hidden flex items-center justify-center gap-1.5 border border-border rounded-xs"
+                    >
+                      <X className="w-4 h-4 text-primary" />
+                      <span>Close View</span>
+                    </button>
+                    <p className="text-center text-xs text-muted font-sans mt-2">
+                      Directs you to the commission form with this piece as reference.
+                    </p>
+                  </div>
                 </div>
               </div>
             </motion.div>

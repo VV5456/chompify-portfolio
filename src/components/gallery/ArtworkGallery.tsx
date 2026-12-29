@@ -81,7 +81,7 @@ export default function ArtworkGallery() {
                     transition={{ duration: 0.5 }}
                     onClick={(e) => open(index, e.currentTarget)}
                     aria-label={`View ${displayTitle(art)} in full size`}
-                    className="group block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 rounded-xs"
+                    className="group block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-xs"
                   >
                     <span className="block relative bg-surface overflow-hidden rounded-xs border border-text/5 group-hover:border-primary/30 transition-colors duration-300">
                       <Image
@@ -92,7 +92,7 @@ export default function ArtworkGallery() {
                         className="block w-full h-auto transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                         sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, (max-width: 1550px) 22vw, 340px"
                       />
-                      <span className="absolute inset-0 bg-text/15 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                      <span className="absolute inset-0 bg-shade/25 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                         <span className="bg-background/95 text-text font-sans text-xs uppercase tracking-widest px-4 py-2 rounded-full shadow-md flex items-center gap-1.5 font-medium">
                           View Work <ArrowRight className="w-3.5 h-3.5 text-primary" />
                         </span>

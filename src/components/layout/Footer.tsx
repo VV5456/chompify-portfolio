@@ -21,7 +21,7 @@ export default function Footer() {
                 src="/artworks/BrandLogoTrimmed.PNG"
                 alt="Chompify Brand Logo"
                 fill
-                className="object-contain object-left"
+                className="object-contain object-left brightness-0 invert"
                 priority
               />
               <p className="absolute top-[65.5%] left-[2%] sm:left-[4%] md:left-[5%] font-mono text-[5.2px] sm:text-[7.5px] md:text-[9.5px] lg:text-[10.5px] xl:text-[11.5px] uppercase tracking-tight text-text leading-none select-none pointer-events-none whitespace-nowrap">

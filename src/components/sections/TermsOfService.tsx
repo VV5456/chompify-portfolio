@@ -33,7 +33,7 @@ export default function TermsOfService() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-3.5">
 
           {/* 01. Payment */}
-          <div className="p-4 bg-background border border-text/10 border-l-4 border-l-primary rounded-xs shadow-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
+          <div className="p-4 rose-panel storybook-frame-small border border-l-4 rounded-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-1.5">
@@ -72,7 +72,7 @@ export default function TermsOfService() {
           </div>
 
           {/* 02. Revisions */}
-          <div className="p-4 bg-background border border-text/10 border-l-4 border-l-primary rounded-xs shadow-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
+          <div className="p-4 rose-panel storybook-frame-small border border-l-4 rounded-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-1.5">
@@ -103,7 +103,7 @@ export default function TermsOfService() {
           </div>
 
           {/* 03. Turnaround */}
-          <div className="p-4 bg-background border border-text/10 border-l-4 border-l-primary rounded-xs shadow-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
+          <div className="p-4 rose-panel storybook-frame-small border border-l-4 rounded-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-1.5">
@@ -130,7 +130,7 @@ export default function TermsOfService() {
           </div>
 
           {/* 04. References */}
-          <div className="p-4 bg-background border border-text/10 border-l-4 border-l-primary rounded-xs shadow-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
+          <div className="p-4 rose-panel storybook-frame-small border border-l-4 rounded-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-1.5">
@@ -150,7 +150,7 @@ export default function TermsOfService() {
           </div>
 
           {/* 05. Copyright & Usage */}
-          <div className="p-4 bg-background border border-text/10 border-l-4 border-l-primary rounded-xs shadow-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
+          <div className="p-4 rose-panel storybook-frame-small border border-l-4 rounded-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-1.5">
@@ -189,7 +189,7 @@ export default function TermsOfService() {
           </div>
 
           {/* 06. Portfolio Rights */}
-          <div className="p-4 bg-background border border-text/10 border-l-4 border-l-primary rounded-xs shadow-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
+          <div className="p-4 rose-panel storybook-frame-small border border-l-4 rounded-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-1.5">
@@ -209,7 +209,7 @@ export default function TermsOfService() {
           </div>
 
           {/* 07. Cancellations & Refunds */}
-          <div className="p-4 bg-background border border-text/10 border-l-4 border-l-primary rounded-xs shadow-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
+          <div className="p-4 rose-panel storybook-frame-small border border-l-4 rounded-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-1.5">
@@ -236,7 +236,7 @@ export default function TermsOfService() {
           </div>
 
           {/* 08. Right To Decline */}
-          <div className="p-4 bg-background border border-text/10 border-l-4 border-l-primary rounded-xs shadow-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
+          <div className="p-4 rose-panel storybook-frame-small border border-l-4 rounded-xs hover:border-primary/40 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-1.5">

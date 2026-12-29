@@ -16,7 +16,7 @@ const ZOOMED_SIZES = "(min-resolution: 2.5dppx) 640px, (min-resolution: 1.5dppx)
 const fittedSizes = (art: Artwork) => `min(100vw, calc(78vh * ${(art.width / art.height).toFixed(3)}))`;
 
 const ROUND_BUTTON =
-  "w-12 h-12 shrink-0 flex items-center justify-center rounded-full border border-background/30 text-background hover:bg-background hover:text-[#611f10] transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-background/70";
+  "w-12 h-12 shrink-0 flex items-center justify-center rounded-full border border-background/30 text-background hover:bg-background hover:text-text transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-background/70";
 
 interface ArtworkViewerProps {
   index: number;
@@ -98,7 +98,7 @@ export default function ArtworkViewer({ index, onStep, onClose, onGetSimilar }: 
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
-      className="fixed inset-0 z-[100] bg-[#611f10] text-background font-sans flex flex-col select-none"
+      className="fixed inset-0 z-[100] rose-wash text-background font-sans flex flex-col select-none"
     >
       <div className="flex items-center justify-between pl-5 pr-2.5 pt-3 pb-3 md:pl-12 md:pr-8 md:pt-4">
         <span className="font-mono text-xs tracking-widest text-background/85">
@@ -135,7 +135,7 @@ export default function ArtworkViewer({ index, onStep, onClose, onGetSimilar }: 
         <button
           type="button"
           onClick={onGetSimilar}
-          className="w-full md:w-auto min-h-12 px-7 flex items-center justify-center gap-2.5 border border-background/45 rounded-xs text-[11px] font-semibold uppercase tracking-widest hover:bg-background hover:text-[#611f10] transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-background/70"
+          className="w-full md:w-auto min-h-12 px-7 flex items-center justify-center gap-2.5 border border-background/45 rounded-xs text-[11px] font-semibold uppercase tracking-widest hover:bg-background hover:text-text transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-background/70"
         >
           <span>Get Something Similar</span>
           <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -258,7 +258,7 @@ function ArtworkStage({ art, onStep, onClose }: ArtworkStageProps) {
           loading="eager"
           draggable={false}
           sizes={zoom ? ZOOMED_SIZES : fittedSizes(art)}
-          className="block w-full h-full rounded-xs border border-white/25"
+          className="block w-full h-full rounded-xs border border-background/18"
         />
       </button>
     </motion.div>

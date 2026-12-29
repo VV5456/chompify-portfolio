@@ -21,7 +21,7 @@ export default function Pricing() {
           </div>
 
           {/* Compact Guide Notice */}
-          <div className="inline-flex items-center gap-3 px-4 py-2.5 bg-background border border-text/10 rounded-xs text-xs md:text-sm font-sans text-muted shadow-xs">
+          <div className="inline-flex items-center gap-3 px-4 py-2.5 rose-panel border rounded-xs text-xs md:text-sm font-sans text-muted">
             <Info className="w-4 h-4 text-primary flex-shrink-0" />
             <span>
               <strong>Note:</strong> Displayed rates are starting estimates. Final quotes are confirmed prior to project start.
@@ -40,15 +40,15 @@ export default function Pricing() {
                 {PRICING_CATEGORIES.map((cat) => (
                   <div 
                     key={cat.id}
-                    className="bg-background border border-text/10 p-6 md:p-8 flex flex-col justify-between hover:border-primary/40 transition-colors duration-300 rounded-xs shadow-xs group"
+                    className="rose-panel storybook-frame border p-6 md:p-8 flex flex-col justify-between hover:border-primary/40 transition-colors duration-300 rounded-xs group"
                   >
                     <div>
                       {/* Category Header */}
-                      <div className="mb-6 pb-5 border-b border-text/10">
+                      <div className="@container mb-6 pb-5 border-b border-text/10">
                         <span className="font-mono text-[10px] uppercase tracking-widest text-primary font-semibold block mb-1">
                           Tier
                         </span>
-                        <h3 className="font-serif text-2xl md:text-3xl text-text font-normal mb-2 group-hover:text-primary transition-colors">
+                        <h3 className="font-serif text-[min(1.5rem,16cqi)] leading-[1.333] md:text-[min(1.875rem,16cqi)] md:leading-[1.2] text-text font-normal mb-2 group-hover:text-primary transition-colors">
                           {cat.title}
                         </h3>
                         <p className="font-sans text-xs text-muted leading-snug">
@@ -104,7 +104,7 @@ export default function Pricing() {
             </div>
 
             {/* Horizontal Specialty Tier Card: Book Covers & Endpaper Illustrations */}
-            <div className="bg-background border border-text/10 p-6 md:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 hover:border-primary/50 transition-colors duration-300 rounded-xs shadow-xs group mt-3 relative overflow-hidden">
+            <div className="rose-panel storybook-frame border p-6 md:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 hover:border-primary/50 transition-colors duration-300 rounded-xs group mt-3 overflow-hidden">
               
               {/* Dragon Background Artwork Overlay Layer */}
               <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
@@ -157,7 +157,7 @@ export default function Pricing() {
           </div>
 
           {/* Supporting Character Coverage Visual Guide */}
-          <div className="lg:col-span-4 bg-background border border-text/10 p-6 md:p-8 flex flex-col justify-start gap-4 sm:gap-5 rounded-xs shadow-xs relative overflow-hidden group">
+          <div className="lg:col-span-4 rose-panel storybook-frame border p-6 md:p-8 flex flex-col justify-start gap-4 sm:gap-5 rounded-xs overflow-hidden group">
             {/* Figure Indicator Canvas */}
             <div className="relative w-full flex-1 min-h-[300px] sm:min-h-[340px] lg:min-h-[380px] rounded-xs overflow-hidden bg-surface/60 border border-text/10 flex items-center justify-center p-4 sm:p-6">
               <div className="relative h-full aspect-[195/360] flex items-center justify-center">
@@ -173,21 +173,21 @@ export default function Pricing() {
                 {/* Tier Pointer Overlay Labels on the LEFT side of each indicator line */}
                 {/* Headshots (Top Line ~21%) */}
                 <div className="absolute top-[21.1%] left-[-24px] sm:left-[-32px] transform -translate-y-1/2 flex items-center">
-                  <span className="px-2 sm:px-2.5 py-1 bg-background border border-text/15 text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-primary font-semibold rounded-xs shadow-xs whitespace-nowrap">
+                  <span className="px-2 sm:px-2.5 py-1 bg-background border border-text/15 text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-primary font-semibold rounded-xs whitespace-nowrap">
                     Headshots
                   </span>
                 </div>
 
                 {/* Half-Body (Middle Line ~47%) */}
                 <div className="absolute top-[47.2%] left-[-24px] sm:left-[-32px] transform -translate-y-1/2 flex items-center">
-                  <span className="px-2 sm:px-2.5 py-1 bg-background border border-text/15 text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-primary font-semibold rounded-xs shadow-xs whitespace-nowrap">
+                  <span className="px-2 sm:px-2.5 py-1 bg-background border border-text/15 text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-primary font-semibold rounded-xs whitespace-nowrap">
                     Half-Body
                   </span>
                 </div>
 
                 {/* Full-Body (Bottom Line ~88%) */}
                 <div className="absolute top-[88.0%] left-[-24px] sm:left-[-32px] transform -translate-y-1/2 flex items-center">
-                  <span className="px-2 sm:px-2.5 py-1 bg-background border border-text/15 text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-primary font-semibold rounded-xs shadow-xs whitespace-nowrap">
+                  <span className="px-2 sm:px-2.5 py-1 bg-background border border-text/15 text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-primary font-semibold rounded-xs whitespace-nowrap">
                     Full-Body
                   </span>
                 </div>
@@ -233,7 +233,7 @@ export default function Pricing() {
                 {ADDITIONAL_FEES.map((fee) => (
                   <div 
                     key={fee.label} 
-                    className="bg-background border border-text/10 p-5 flex flex-col justify-between hover:border-primary/40 transition-colors duration-300 rounded-xs shadow-xs"
+                    className="rose-panel storybook-frame-small border p-5 flex flex-col justify-between hover:border-primary/40 transition-colors duration-300 rounded-xs"
                   >
                     <span className="font-sans text-xs text-muted block mb-2">
                       {fee.label}
@@ -246,7 +246,7 @@ export default function Pricing() {
               </div>
 
               {/* Matching Background Pricing Note */}
-              <div className="bg-background border border-text/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xs shadow-xs">
+              <div className="rose-panel storybook-frame-small border p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xs">
                 <div className="flex items-center gap-3">
                   <Tag className="w-4 h-4 text-primary flex-shrink-0" />
                   <div>
@@ -266,7 +266,7 @@ export default function Pricing() {
 
             {/* Multiple Character Discount & Final Action */}
             <div className="lg:col-span-5 flex flex-col justify-between">
-              <div className="bg-background border border-text/10 p-6 md:p-8 flex flex-col justify-between h-full rounded-xs shadow-xs">
+              <div className="rose-panel storybook-frame border p-6 md:p-8 flex flex-col justify-between h-full rounded-xs">
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-4 pb-4 border-b border-text/10">
                     <div>

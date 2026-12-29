@@ -1,21 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F9F6F0;
-  /* warm cream */
-  --surface: #F3ECE1;
-  --primary: #A25234;
-  /* rich dark terracotta orange */
+  --background: #611F10;
+  /* deep mahogany maroon */
+  --surface: #712C1B;
+  /* lifted maroon */
+  --primary: #F3C3B7;
+  /* blush */
   --secondary: #637F7D;
   /* muted blue */
   --navy: #152238;
   /* editorial deep navy blue */
-  --accent: #D4A373;
-  /* soft golden */
-  --text: #2C2A29;
-  /* dark brown */
-  --muted: #7E7873;
-  --border: #E6DFD3;
+  --accent: #F3C3B7;
+  /* blush */
+  --text: #FFF7F4;
+  /* warm white */
+  --muted: #EBCFC7;
+  --border: #8A4A34;
+  --shade: #220904;
+  /* darkens artwork and the page behind pop-ups */
+  --alert: #FFC2B0;
+  /* error text, readable on maroon */
 }
 
 @theme inline {
@@ -28,6 +33,8 @@
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-shade: var(--shade);
+  --color-alert: var(--alert);
 
   --font-serif: var(--font-playfair);
   --font-sans: var(--font-outfit);
@@ -65,4 +72,91 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@layer components {
+  /* Dusty rose surfaces switch the theme colours to dark-on-light for everything inside them */
+  .rose-panel,
+  .rose-field {
+    --background: #F9E0D8;
+    --surface: rgb(255 250 247 / 0.5);
+    --primary: #641708;
+    --text: #33110A;
+    --muted: #4C241B;
+    --border: rgb(122 40 26 / 0.24);
+    color: var(--text);
+  }
+
+  .rose-panel {
+    position: relative;
+    border-color: rgb(255 236 229 / 0.55);
+    background:
+      radial-gradient(75% 65% at 50% 38%, #FFF4EF 0%, rgb(255 244 239 / 0) 100%),
+      linear-gradient(165deg, #F6D3C8 0%, #EAB5A9 55%, #D6958A 100%),
+      var(--background);
+    box-shadow: 0 14px 34px -14px rgb(25 6 2 / 0.65);
+  }
+
+  /* Ornate border drawn over a .rose-panel */
+  .storybook-frame::after,
+  .storybook-frame-small::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    pointer-events: none;
+    border: 1px solid transparent;
+    border-image: url("/frames/storybook.svg") 33.3333% / 44px stretch;
+  }
+
+  .storybook-frame-small::after {
+    inset: 2px;
+    border-image: url("/frames/storybook-small.svg") 33.3333% / 18px stretch;
+  }
+
+  .rose-field {
+    background: linear-gradient(100deg, #FDEFE9, #F3CFC4);
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+
+  .rose-field::placeholder {
+    color: #5E3329;
+    opacity: 1;
+  }
+
+  .rose-field:focus {
+    border-color: var(--primary);
+    outline-color: var(--accent);
+  }
+
+  .rose-field:-webkit-autofill {
+    -webkit-text-fill-color: var(--text);
+    box-shadow: inset 0 0 0 100px #F8DFD7;
+  }
+
+  /* The artwork strip and the full-size viewer */
+  .rose-wash {
+    background: linear-gradient(115deg, #FDEDE6 0%, #F3CDC1 52%, #DCA194 100%);
+  }
+
+  .blush-button,
+  .wine-button {
+    background: linear-gradient(100deg, #FBDDD3, #E3A294);
+    color: #4A1408;
+  }
+
+  .wine-button {
+    background: linear-gradient(100deg, #7A2414, #561306);
+    color: #FFEDE6;
+  }
+
+  @media (hover: hover) {
+    .blush-button:not(:disabled):hover {
+      filter: brightness(1.06);
+    }
+
+    .wine-button:not(:disabled):hover {
+      filter: brightness(1.25);
+    }
+  }
 }

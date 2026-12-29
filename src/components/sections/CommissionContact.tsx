@@ -130,7 +130,7 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
             </div>
           )}
 
-          <div className="p-5 bg-surface border border-border">
+          <div className="rose-panel storybook-frame-small border p-5">
             <h4 className="font-serif text-lg mb-2.5">How Commissions Work</h4>
             <ul className="font-sans text-xs md:text-sm text-muted space-y-2">
               <li className="flex items-start gap-2">
@@ -167,20 +167,20 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
                 <label className="block text-xs uppercase tracking-wider text-text mb-1.5 font-medium">Your Name *</label>
                 <input 
                   {...register("name")} 
-                  className="w-full bg-surface border border-border p-3 text-sm focus:outline-none focus:border-primary transition-colors"
+                  className="rose-field w-full border border-border p-3 text-sm transition-colors"
                   placeholder="Jane Doe"
                 />
-                {errors.name && <span className="text-red-500 text-xs mt-1 block">{errors.name.message}</span>}
+                {errors.name && <span className="text-alert text-xs mt-1 block">{errors.name.message}</span>}
               </div>
 
               <div>
                 <label className="block text-xs uppercase tracking-wider text-text mb-1.5 font-medium">Email Address *</label>
                 <input 
                   {...register("email")} 
-                  className="w-full bg-surface border border-border p-3 text-sm focus:outline-none focus:border-primary transition-colors"
+                  className="rose-field w-full border border-border p-3 text-sm transition-colors"
                   placeholder="jane@example.com"
                 />
-                {errors.email && <span className="text-red-500 text-xs mt-1 block">{errors.email.message}</span>}
+                {errors.email && <span className="text-alert text-xs mt-1 block">{errors.email.message}</span>}
               </div>
             </div>
 
@@ -203,8 +203,8 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
                         }}
                         className={`py-1.5 px-2 text-xs font-sans rounded-xs border transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer text-center ${
                           isSelected
-                            ? "bg-primary text-background border-primary font-semibold shadow-xs"
-                            : "bg-surface text-text/80 border-border hover:border-primary/60 hover:text-primary"
+                            ? "blush-button border-primary font-semibold shadow-xs"
+                            : "bg-transparent text-text border-white/50 hover:border-primary hover:text-primary"
                         }`}
                       >
                         <span
@@ -227,10 +227,10 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
                     </label>
                     <input 
                       {...register("customPlatform")} 
-                      className="w-full bg-surface border border-border p-3 text-sm focus:outline-none focus:border-primary transition-colors"
+                      className="rose-field w-full border border-border p-3 text-sm transition-colors"
                       placeholder="e.g. Telegram / Bluesky"
                     />
-                    {errors.customPlatform && <span className="text-red-500 text-xs mt-1 block">{errors.customPlatform.message}</span>}
+                    {errors.customPlatform && <span className="text-alert text-xs mt-1 block">{errors.customPlatform.message}</span>}
                   </div>
                   <div>
                     <label className="block text-xs uppercase tracking-wider text-text mb-1.5 font-medium truncate">
@@ -238,10 +238,10 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
                     </label>
                     <input 
                       {...register("contactHandle")} 
-                      className="w-full bg-surface border border-border p-3 text-sm focus:outline-none focus:border-primary transition-colors"
+                      className="rose-field w-full border border-border p-3 text-sm transition-colors"
                       placeholder="e.g. @username"
                     />
-                    {errors.contactHandle && <span className="text-red-500 text-xs mt-1 block">{errors.contactHandle.message}</span>}
+                    {errors.contactHandle && <span className="text-alert text-xs mt-1 block">{errors.contactHandle.message}</span>}
                   </div>
                 </div>
               ) : (
@@ -251,10 +251,10 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
                   </label>
                   <input 
                     {...register("contactHandle")} 
-                    className="w-full bg-surface border border-border p-3 text-sm focus:outline-none focus:border-primary transition-colors"
+                    className="rose-field w-full border border-border p-3 text-sm transition-colors"
                     placeholder="e.g. @username"
                   />
-                  {errors.contactHandle && <span className="text-red-500 text-xs mt-1 block">{errors.contactHandle.message}</span>}
+                  {errors.contactHandle && <span className="text-alert text-xs mt-1 block">{errors.contactHandle.message}</span>}
                 </div>
               )}
             </div>
@@ -264,10 +264,10 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
               <textarea 
                 {...register("idea")} 
                 rows={3}
-                className="w-full bg-surface border border-border p-3 text-sm focus:outline-none focus:border-primary transition-colors resize-none"
+                className="rose-field w-full border border-border p-3 text-sm transition-colors resize-none"
                 placeholder="Tell me about your idea, (headshot/ bust/ full body), background vision, mood, story, etc."
               />
-              {errors.idea && <span className="text-red-500 text-xs mt-1 block">{errors.idea.message}</span>}
+              {errors.idea && <span className="text-alert text-xs mt-1 block">{errors.idea.message}</span>}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -275,7 +275,7 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
                 <label className="block text-xs uppercase tracking-wider text-text mb-1.5 font-medium">Expected Timeline (Optional)</label>
                 <input 
                   {...register("deadline")} 
-                  className="w-full bg-surface border border-border p-3 text-sm focus:outline-none focus:border-primary transition-colors"
+                  className="rose-field w-full border border-border p-3 text-sm transition-colors"
                   placeholder="e.g. Next month / Flexible"
                 />
               </div>
@@ -284,7 +284,7 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
                 <label className="block text-xs uppercase tracking-wider text-text mb-1.5 font-medium">Reference Links</label>
                 <input 
                   {...register("referenceArtwork")} 
-                  className="w-full bg-surface border border-border p-3 text-sm focus:outline-none focus:border-primary transition-colors"
+                  className="rose-field w-full border border-border p-3 text-sm transition-colors"
                   placeholder="Link to reference images, Pinterest..."
                 />
               </div>
@@ -301,12 +301,12 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
             )}
 
             {submitStatus === "error" && (
-              <div className="p-3.5 bg-red-500/10 border border-red-500/30 text-red-600 font-sans text-xs md:text-sm rounded-xs flex items-center justify-between gap-2">
+              <div className="p-3.5 bg-alert/10 border border-alert/40 text-alert font-sans text-xs md:text-sm rounded-xs flex items-center justify-between gap-2">
                 <span>{errorMessage}</span>
                 <button 
                   type="button" 
                   onClick={() => setSubmitStatus("idle")}
-                  className="text-xs underline hover:text-red-800 ml-2 cursor-pointer flex-shrink-0 font-medium"
+                  className="text-xs underline hover:text-text ml-2 cursor-pointer flex-shrink-0 font-medium"
                 >
                   Dismiss
                 </button>
@@ -339,7 +339,7 @@ export default function CommissionContact({ selectedArtwork }: CommissionContact
               <button 
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full sm:w-auto px-8 py-3.5 bg-primary text-background font-sans uppercase tracking-widest text-xs font-medium hover:bg-primary/90 transition-colors duration-300 shadow-md flex-shrink-0 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-3.5 blush-button font-sans uppercase tracking-widest text-xs font-medium transition duration-300 shadow-md flex-shrink-0 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <>

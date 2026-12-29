@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="216" viewBox="0 0 54 54">
+  <g id="c"><g fill="none" stroke="#8A2E1E" stroke-opacity=".45"><path d="M3.5 18V12A8.5 8.5 0 0 0 12 3.5H18"/><circle cx="5" cy="5" r="1.4" fill="#8A2E1E" fill-opacity=".5" stroke="none"/></g></g>
+  <use href="#c" transform="rotate(90 27 27)"/><use href="#c" transform="rotate(180 27 27)"/><use href="#c" transform="rotate(270 27 27)"/>
+  <path d="M18 3h18v1h-18zM18 50h18v1h-18zM3 18h1v18h-1zM50 18h1v18h-1z" fill="#8A2E1E" fill-opacity=".42"/>
+</svg>
